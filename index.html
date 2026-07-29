@@ -447,7 +447,7 @@ async function loginTeacher(){
   $("loginFeedback").classList.add("hidden");
   if(mode==="local"){
     const pin=$("pinInput").value;
-    if(pin===(window.LKPD_LOCAL_TEACHER_PIN||"2102")){
+    if(pin===(window.LKPD_LOCAL_TEACHER_PIN||"5578")){
       teacherLoggedIn=true;sessionStorage.setItem("lkpdTeacherLocal","1");$("loginDialog").close();updateAuthUI();renderAdmin();toast("Dashboard guru terbuka.")
     }else showLoginError("PIN tidak sesuai.")
   }else{
