@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD Learning Hub</title>
+<meta name="description" content="Home base LKPD interaktif untuk guru dan siswa.">
+<style>
+:root{
+  --blue:#087bb8;--blue2:#075b89;--teal:#16a6a6;--orange:#f4a261;
+  --red:#e76f51;--green:#2f9e6d;--ink:#17324d;--muted:#647684;
+  --line:#c8dce6;--wash:#eef8fc;--wash2:#f7fbfd;--paper:#fff;
+  --shadow:0 15px 36px rgba(23,50,77,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.5;
+  background:radial-gradient(circle at 7% 0,#dff5ff 0,transparent 28rem),
+             linear-gradient(180deg,#f8fcff,#edf7fa);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.hidden{display:none!important}
+.topbar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;
+  padding:10px 18px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:950;color:var(--blue);white-space:nowrap}
+.logo-mark{
+  display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:#fff;
+  background:linear-gradient(135deg,var(--blue),var(--teal));box-shadow:0 7px 18px #087bb844
+}
+.nav{display:flex;gap:8px;flex:1;justify-content:center;flex-wrap:wrap}
+.nav button{
+  border:0;background:transparent;color:var(--ink);padding:8px 10px;border-radius:9px;font-weight:800
+}
+.nav button:hover{background:var(--wash);color:var(--blue)}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{
+  border:0;border-radius:10px;padding:9px 13px;background:var(--blue);color:#fff;
+  font-weight:850;box-shadow:0 5px 14px rgba(8,123,184,.18)
+}
+.btn:hover{filter:brightness(.97);transform:translateY(-1px)}
+.btn.secondary{background:var(--teal)}
+.btn.orange{background:var(--orange);color:#3b2a14}
+.btn.red{background:var(--red)}
+.btn.green{background:var(--green)}
+.btn.ghost{background:#eaf4f8;color:var(--blue);box-shadow:none}
+.btn.small{padding:6px 9px;font-size:.9rem}
+.hero{
+  max-width:1160px;margin:28px auto 20px;padding:38px;border-radius:26px;color:#fff;
+  background:linear-gradient(135deg,#087bb8,#16a6a6);box-shadow:var(--shadow);
+  position:relative;overflow:hidden
+}
+.hero:after{
+  content:"";position:absolute;width:360px;height:360px;right:-120px;top:-160px;border-radius:50%;
+  background:rgba(255,255,255,.12)
+}
+.hero-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:25px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.25rem,5vw,4.2rem);line-height:1.02;margin:6px 0 12px}
+.hero p{max-width:780px;font-size:1.1rem}
+.hero-card{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+  border-radius:20px;padding:20px
+}
+.hero-card b{font-size:2.6rem;display:block;line-height:1}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{padding:7px 10px;border-radius:999px;background:#ffffff22;border:1px solid #ffffff44;font-weight:800}
+.container{max-width:1160px;margin:auto;padding:0 18px 70px}
+.toolbar{
+  display:grid;grid-template-columns:1.4fr .7fr .7fr auto;gap:10px;padding:17px;
+  background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)
+}
+input[type=text],input[type=email],input[type=password],select,textarea{
+  width:100%;padding:10px 11px;border:2px solid #c7dce7;border-radius:10px;
+  background:#fff;color:var(--ink);outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(22,166,166,.12)}
+textarea{min-height:92px;resize:vertical}
+label{display:block;font-weight:850;margin:8px 0 5px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;gap:16px;margin:28px 0 13px
+}
+.section-head h2{margin:0;color:var(--blue);font-size:clamp(1.5rem,3vw,2rem)}
+.section-head p{margin:3px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lkpd-card{
+  background:#fff;border:1px solid var(--line);border-radius:19px;overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.2s
+}
+.lkpd-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(23,50,77,.16)}
+.cover{
+  min-height:150px;padding:19px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--blue),var(--teal))
+}
+.cover.food{background:linear-gradient(135deg,#e08a25,#e7b94a)}
+.cover.science{background:linear-gradient(135deg,#087bb8,#16a6a6)}
+.cover.math{background:linear-gradient(135deg,#6c63c9,#a26ad0)}
+.cover.language{background:linear-gradient(135deg,#da5c84,#e98965)}
+.cover:after{
+  content:"";position:absolute;width:150px;height:150px;border-radius:50%;
+  right:-45px;top:-55px;background:rgba(255,255,255,.15)
+}
+.cover-icon{font-size:2.6rem}.cover small{font-weight:850;letter-spacing:.04em}
+.card-body{padding:17px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body h3{margin:0;line-height:1.25}.card-body p{margin:0;color:var(--muted);font-size:.95rem}
+.meta{display:flex;gap:7px;flex-wrap:wrap}
+.tag{padding:5px 8px;border-radius:999px;background:var(--wash);color:var(--blue);font-size:.82rem;font-weight:850}
+.card-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.empty{
+  padding:38px;text-align:center;background:#fff;border:2px dashed var(--line);
+  border-radius:18px;color:var(--muted)
+}
+.info{
+  padding:14px 16px;border-left:6px solid var(--blue);border-radius:13px;
+  background:var(--wash);margin:12px 0
+}
+.info.orange{border-color:var(--orange);background:#fff7eb}
+.info.red{border-color:var(--red);background:#fff0ec}
+.info.green{border-color:var(--green);background:#eefaf4}
+.admin{
+  margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);padding:23px
+}
+.admin-head{display:flex;justify-content:space-between;gap:15px;align-items:center}
+.admin h2{margin:0;color:var(--blue)}
+.mode-badge{padding:6px 9px;border-radius:999px;font-weight:850;background:var(--wash);color:var(--blue)}
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.drop{
+  border:2px dashed #9fc6d7;border-radius:15px;padding:20px;text-align:center;background:var(--wash2)
+}
+.drop.dragover{border-color:var(--teal);background:#edfffc}
+.file-name{font-weight:800;color:var(--blue);word-break:break-all}
+.admin-table{width:100%;border-collapse:collapse;margin-top:14px}
+.admin-table th,.admin-table td{border:1px solid var(--line);padding:9px;vertical-align:top}
+.admin-table th{background:var(--blue);color:#fff;text-align:left}
+.admin-table tr:nth-child(even) td{background:var(--wash2)}
+.status{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;font-size:.84rem;font-weight:900}
+.status.pub{background:#e7f8ef;color:#166b49}.status.hide{background:#fff0ec;color:#a53d27}
+.switch{position:relative;width:48px;height:27px;display:inline-block}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;border-radius:999px;background:#c6d6de;transition:.2s}
+.slider:before{content:"";position:absolute;width:21px;height:21px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 2px 5px #0003}
+.switch input:checked+.slider{background:var(--green)}.switch input:checked+.slider:before{transform:translateX(21px)}
+dialog{
+  border:0;border-radius:18px;padding:0;max-width:520px;width:calc(100% - 32px);
+  box-shadow:0 25px 70px rgba(23,50,77,.3)
+}
+dialog::backdrop{background:rgba(17,34,50,.55);backdrop-filter:blur(4px)}
+.modal{padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal-head h3{margin:0;color:var(--blue)}
+.close{background:transparent;color:var(--muted);box-shadow:none;font-size:1.2rem;padding:4px 8px}
+.loading{
+  position:fixed;inset:0;display:none;place-items:center;background:rgba(238,248,252,.8);
+  z-index:100;backdrop-filter:blur(4px)
+}
+.loading.show{display:grid}.spinner{width:54px;height:54px;border:6px solid #cbe4ee;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{
+  position:fixed;right:20px;bottom:20px;z-index:120;padding:12px 16px;background:#17324d;color:#fff;
+  border-radius:12px;box-shadow:var(--shadow);transform:translateY(130px);transition:.25s;max-width:360px
+}
+.toast.show{transform:translateY(0)}
+.footer{text-align:center;color:var(--muted);padding:25px 15px}
+@media(max-width:900px){
+  .hero-grid,.upload-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}
+}
+@media(max-width:650px){
+  .topbar{align-items:flex-start;flex-wrap:wrap}.nav{order:3;flex-basis:100%;justify-content:flex-start}
+  .hero{margin:16px 12px}.cards,.toolbar{grid-template-columns:1fr}.toolbar input{grid-column:auto}
+  .admin-table{display:block;overflow-x:auto}.actions{margin-left:auto}
+}
+</style>
+<script src="firebase-config.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo"><span class="logo-mark">L</span><span id="siteNameTop">LKPD Learning Hub</span></div>
+  <div class="nav">
+    <button onclick="scrollToId('library')">Daftar LKPD</button>
+    <button onclick="scrollToId('how')">Cara Menggunakan</button>
+    <button id="adminNav" class="hidden" onclick="scrollToId('adminPanel')">Dashboard Guru</button>
+  </div>
+  <div class="actions">
+    <span id="cloudBadge" class="mode-badge">Memeriksa mode…</span>
+    <button id="loginBtn" class="btn ghost" onclick="openLogin()">Masuk Guru</button>
+    <button id="logoutBtn" class="btn red hidden" onclick="logoutTeacher()">Keluar</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <div style="font-weight:900;letter-spacing:.08em">HOME BASE PEMBELAJARAN INTERAKTIF</div>
+      <h1 id="siteNameHero">LKPD Learning Hub</h1>
+      <p id="siteSubtitle">Satu tempat untuk melihat, memilih, dan mengerjakan LKPD interaktif yang sudah dipublikasikan oleh guru.</p>
+      <div class="pills">
+        <span class="pill">Mudah digunakan siswa</span>
+        <span class="pill">Upload HTML mandiri</span>
+        <span class="pill">Publish / Hide</span>
+        <span class="pill">Siap GitHub Pages + Firebase</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <span>LKPD dipublikasikan</span>
+      <b id="publishedCount">0</b>
+      <small>Siswa hanya melihat LKPD berstatus Published.</small>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="library">
+    <div class="toolbar">
+      <input id="searchInput" type="text" placeholder="Cari judul, materi, atau kata kunci…" oninput="renderLibrary()">
+      <select id="subjectFilter" onchange="renderLibrary()"><option value="">Semua mata pelajaran</option></select>
+      <select id="gradeFilter" onchange="renderLibrary()"><option value="">Semua kelas</option></select>
+      <button class="btn ghost" onclick="resetFilters()">Reset</button>
+    </div>
+
+    <div class="section-head">
+      <div><h2>LKPD untuk Siswa</h2><p>Pilih LKPD yang sudah dipublikasikan guru.</p></div>
+    </div>
+    <div id="libraryCards" class="cards"></div>
+    <div id="libraryEmpty" class="empty hidden">
+      <div style="font-size:2.5rem">📚</div>
+      <h3>Belum ada LKPD yang dipublikasikan</h3>
+      <p>Guru perlu masuk ke Dashboard Guru, mengunggah LKPD, lalu mengaktifkan tombol Publish.</p>
+    </div>
+  </section>
+
+  <section id="how" class="admin">
+    <div class="section-head" style="margin-top:0">
+      <div><h2>Cara Menggunakan</h2><p>Alur sederhana untuk siswa dan guru.</p></div>
+    </div>
+    <div class="cards">
+      <article class="lkpd-card"><div class="cover science"><div class="cover-icon">👩‍🎓</div><small>SISWA</small></div><div class="card-body"><h3>1. Pilih LKPD</h3><p>Siswa melihat seluruh LKPD yang berstatus Published, menggunakan pencarian atau filter kelas.</p></div></article>
+      <article class="lkpd-card"><div class="cover food"><div class="cover-icon">🧩</div><small>INTERAKTIF</small></div><div class="card-body"><h3>2. Buka dan Kerjakan</h3><p>LKPD dibuka pada tab baru. Jawaban disimpan sesuai fitur yang tersedia di dalam masing-masing LKPD.</p></div></article>
+      <article class="lkpd-card"><div class="cover language"><div class="cover-icon">👩‍🏫</div><small>GURU</small></div><div class="card-body"><h3>3. Upload dan Publish</h3><p>Guru mengunggah file HTML mandiri, mengisi metadata, lalu memilih Publish atau Hide.</p></div></article>
+    </div>
+  </section>
+
+  <section id="adminPanel" class="admin hidden">
+    <div class="admin-head">
+      <div><h2>Dashboard Guru</h2><p id="adminIdentity" style="margin:4px 0;color:var(--muted)"></p></div>
+      <span id="adminModeBadge" class="mode-badge"></span>
+    </div>
+
+    <div id="localWarning" class="info orange hidden">
+      <b>Mode lokal:</b> LKPD yang diunggah dan status Publish/Hide hanya tersimpan pada browser serta perangkat ini.
+      Untuk dipakai siswa pada perangkat lain, aktifkan Firebase dan unggah situs ke hosting.
+    </div>
+    <div id="cloudInfo" class="info green hidden">
+      <b>Mode cloud aktif:</b> unggahan dan status Publish/Hide tersimpan di Firebase sehingga dapat dilihat siswa dari perangkat lain.
+    </div>
+
+    <div class="upload-grid">
+      <div>
+        <h3>Upload LKPD Baru</h3>
+        <div id="dropZone" class="drop">
+          <div style="font-size:2.6rem">⬆️</div>
+          <b>Tarik file HTML ke sini</b>
+          <p>atau pilih file HTML mandiri</p>
+          <input id="fileInput" type="file" accept=".html,text/html" onchange="handleFileSelection(this.files[0])">
+          <div id="selectedFileName" class="file-name"></div>
+        </div>
+        <div class="info"><b>Format:</b> gunakan satu file <code>.html</code> yang sudah memuat CSS, JavaScript, dan gambar secara mandiri.</div>
+      </div>
+      <div>
+        <label>Judul LKPD</label><input id="formTitle" type="text" placeholder="Contoh: Testing Food for Starch">
+        <label>Mata pelajaran</label><input id="formSubject" type="text" placeholder="Science">
+        <label>Kelas</label><input id="formGrade" type="text" placeholder="Grade 7 / Kelas VII">
+        <label>Deskripsi singkat</label><textarea id="formDescription" placeholder="Tuliskan tujuan atau ringkasan kegiatan."></textarea>
+        <label><input id="formPublished" type="checkbox" checked> Langsung Publish setelah diunggah</label>
+        <button id="uploadBtn" class="btn secondary" onclick="uploadLKPD()">Upload LKPD</button>
+      </div>
+    </div>
+
+    <div id="seedArea" class="info hidden">
+      <b>Starter library cloud belum dibuat.</b> Klik tombol berikut untuk mengunggah dua LKPD yang sudah disertakan dalam paket website.
+      <div style="margin-top:10px"><button class="btn green" onclick="seedStarterLKPDs()">Tambahkan 2 LKPD Starter ke Cloud</button></div>
+    </div>
+
+    <div class="section-head">
+      <div><h2>Kelola LKPD</h2><p>Publish agar terlihat siswa atau Hide untuk menyembunyikannya.</p></div>
+      <div class="actions">
+        <button class="btn ghost" onclick="exportLocalBackup()">Backup Lokal</button>
+        <label class="btn ghost" style="margin:0;cursor:pointer">Restore Lokal<input class="hidden" type="file" accept=".json" onchange="importLocalBackup(this.files[0])"></label>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="admin-table">
+        <thead><tr><th>LKPD</th><th>Metadata</th><th>Status</th><th>Publish / Hide</th><th>Aksi</th></tr></thead>
+        <tbody id="adminRows"></tbody>
+      </table>
+    </div>
+    <div id="adminEmpty" class="empty hidden">Belum ada LKPD dalam dashboard.</div>
+  </section>
+</main>
+
+<div class="footer">LKPD Learning Hub • Website home base untuk pembelajaran interaktif</div>
+
+<dialog id="loginDialog">
+  <div class="modal">
+    <div class="modal-head"><h3>Masuk sebagai Guru</h3><button class="close" onclick="loginDialog.close()">✕</button></div>
+    <div id="localLoginFields">
+      <div class="info orange">Mode lokal menggunakan PIN. PIN awal pada paket ini: <b>2102</b>.</div>
+      <label>PIN Guru</label><input id="pinInput" type="password" placeholder="Masukkan PIN">
+    </div>
+    <div id="cloudLoginFields" class="hidden">
+      <label>Email guru</label><input id="emailInput" type="email" placeholder="guru@sekolah.sch.id">
+      <label>Password</label><input id="passwordInput" type="password" placeholder="Password Firebase Authentication">
+    </div>
+    <div id="loginFeedback" class="info red hidden"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:15px">
+      <button class="btn ghost" onclick="loginDialog.close()">Batal</button>
+      <button class="btn secondary" onclick="loginTeacher()">Masuk</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="editDialog">
+  <div class="modal">
+    <div class="modal-head"><h3>Edit Metadata LKPD</h3><button class="close" onclick="editDialog.close()">✕</button></div>
+    <input id="editId" type="hidden">
+    <label>Judul</label><input id="editTitle" type="text">
+    <label>Mata pelajaran</label><input id="editSubject" type="text">
+    <label>Kelas</label><input id="editGrade" type="text">
+    <label>Deskripsi</label><textarea id="editDescription"></textarea>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:15px">
+      <button class="btn ghost" onclick="editDialog.close()">Batal</button>
+      <button class="btn secondary" onclick="saveMetadataEdit()">Simpan</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="loading" class="loading"><div><div class="spinner"></div><p id="loadingText" style="font-weight:900">Memproses…</p></div></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const STARTERS=[
+  {id:"starter-digestive",title:"The Human Digestive System",subject:"Science",grade:"Grade 7",description:"Interactive LKPD about digestive organs, processes, concept maps, and assessment.",path:"lkpd/human-digestive-system.html",published:true,starter:true,theme:"science",icon:"🫁"},
+  {id:"starter-food-tests",title:"Testing Food for Starch and Reducing Sugars",subject:"Science",grade:"Grade 7",description:"Interactive laboratory LKPD with iodine and Benedict's tests, observation tables, and teacher guide.",path:"lkpd/food-tests.html",published:true,starter:true,theme:"food",icon:"🧪"}
+];
+const DB_NAME="lkpdHubDB",STORE="lkpd",DB_VERSION=1;
+let db=null,mode="local",firebase=null,teacherUser=null,teacherLoggedIn=false,currentFile=null,allItems=[];
+
+const $=id=>document.getElementById(id);
+function showLoading(text="Memproses…"){$("loadingText").textContent=text;$("loading").classList.add("show")}
+function hideLoading(){$("loading").classList.remove("show")}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
+function scrollToId(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth"})}
+function escapeHtml(v=""){return String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function safeFileName(v){return v.replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/-+/g,"-")}
+function themeFor(subject=""){const s=subject.toLowerCase();if(s.includes("science")||s.includes("ipa"))return"science";if(s.includes("food")||s.includes("biology"))return"food";if(s.includes("math"))return"math";if(s.includes("language")||s.includes("bahasa"))return"language";return"science"}
+function iconFor(subject=""){const s=subject.toLowerCase();if(s.includes("math"))return"➗";if(s.includes("language")||s.includes("bahasa"))return"📖";if(s.includes("food"))return"🧪";return"🔬"}
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open(DB_NAME,DB_VERSION);
+    req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:"id"})};
+    req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)
+  })
+}
+function idbAll(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly"),r=tx.objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+function idbPut(item){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite"),r=tx.objectStore(STORE).put(item);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+function idbDelete(id){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite"),r=tx.objectStore(STORE).delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+
+function firebaseConfigured(){
+  const c=window.LKPD_FIREBASE_CONFIG;
+  return c&&c.apiKey&&!String(c.apiKey).includes("YOUR_")&&c.projectId&&!String(c.projectId).includes("YOUR_")
+}
+async function initFirebase(){
+  if(!firebaseConfigured())return false;
+  try{
+    const appMod=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+    const authMod=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+    const fireMod=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+    const storageMod=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js");
+    const app=appMod.initializeApp(window.LKPD_FIREBASE_CONFIG);
+    firebase={
+      app,auth:authMod.getAuth(app),firestore:fireMod.getFirestore(app),storage:storageMod.getStorage(app),
+      authMod,fireMod,storageMod
+    };
+    mode="cloud";
+    authMod.onAuthStateChanged(firebase.auth,async user=>{
+      teacherUser=user||null;
+      teacherLoggedIn=!!user&&isAllowedTeacher(user.email);
+      updateAuthUI();
+      await refreshItems();
+    });
+    return true
+  }catch(err){
+    console.error(err);toast("Firebase tidak dapat dimuat. Website memakai mode lokal.");return false
+  }
+}
+function isAllowedTeacher(email){
+  const allowed=window.LKPD_TEACHER_EMAILS||[];
+  return allowed.length===0||allowed.map(x=>x.toLowerCase()).includes(String(email||"").toLowerCase())
+}
+async function cloudAll(){
+  const {collection,getDocs,query,orderBy}=firebase.fireMod;
+  const snap=await getDocs(query(collection(firebase.firestore,"lkpd"),orderBy("createdAt","desc")));
+  return snap.docs.map(d=>({id:d.id,...d.data()}))
+}
+async function cloudPutMetadata(item,id=null){
+  const {collection,addDoc,doc,setDoc,serverTimestamp}=firebase.fireMod;
+  const data={...item,updatedAt:serverTimestamp()};
+  if(id){await setDoc(doc(firebase.firestore,"lkpd",id),data,{merge:true});return id}
+  data.createdAt=serverTimestamp();const r=await addDoc(collection(firebase.firestore,"lkpd"),data);return r.id
+}
+
+async function init(){
+  applyBranding();
+  await openDB();
+  const cloud=await initFirebase();
+  if(!cloud){mode="local";teacherLoggedIn=sessionStorage.getItem("lkpdTeacherLocal")==="1";updateAuthUI();await refreshItems()}
+  setupDropZone()
+}
+function applyBranding(){
+  const b=window.LKPD_SITE||{};
+  if(b.name){$("siteNameTop").textContent=b.name;$("siteNameHero").textContent=b.name}
+  if(b.subtitle)$("siteSubtitle").textContent=b.subtitle
+}
+function updateAuthUI(){
+  $("cloudBadge").textContent=mode==="cloud"?"Cloud Mode":"Local Demo";
+  $("adminModeBadge").textContent=mode==="cloud"?"Firebase Cloud":"Browser Lokal";
+  $("loginBtn").classList.toggle("hidden",teacherLoggedIn);
+  $("logoutBtn").classList.toggle("hidden",!teacherLoggedIn);
+  $("adminNav").classList.toggle("hidden",!teacherLoggedIn);
+  $("adminPanel").classList.toggle("hidden",!teacherLoggedIn);
+  $("localWarning").classList.toggle("hidden",mode!=="local");
+  $("cloudInfo").classList.toggle("hidden",mode!=="cloud");
+  $("adminIdentity").textContent=teacherLoggedIn?(mode==="cloud"?`Login: ${teacherUser?.email||"Guru"}`:"Login lokal sebagai guru"):"";
+  if(teacherLoggedIn)setTimeout(()=>renderAdmin(),0)
+}
+function openLogin(){
+  $("loginFeedback").classList.add("hidden");
+  $("localLoginFields").classList.toggle("hidden",mode==="cloud");
+  $("cloudLoginFields").classList.toggle("hidden",mode!=="cloud");
+  $("loginDialog").showModal()
+}
+async function loginTeacher(){
+  $("loginFeedback").classList.add("hidden");
+  if(mode==="local"){
+    const pin=$("pinInput").value;
+    if(pin===(window.LKPD_LOCAL_TEACHER_PIN||"2102")){
+      teacherLoggedIn=true;sessionStorage.setItem("lkpdTeacherLocal","1");$("loginDialog").close();updateAuthUI();renderAdmin();toast("Dashboard guru terbuka.")
+    }else showLoginError("PIN tidak sesuai.")
+  }else{
+    try{
+      showLoading("Masuk ke Firebase…");
+      const cred=await firebase.authMod.signInWithEmailAndPassword(firebase.auth,$("emailInput").value.trim(),$("passwordInput").value);
+      if(!isAllowedTeacher(cred.user.email)){await firebase.authMod.signOut(firebase.auth);throw new Error("Email ini tidak termasuk daftar guru.")}
+      $("loginDialog").close();toast("Berhasil masuk sebagai guru.")
+    }catch(err){showLoginError(err.message||"Login gagal.")}finally{hideLoading()}
+  }
+}
+function showLoginError(msg){$("loginFeedback").textContent=msg;$("loginFeedback").classList.remove("hidden")}
+async function logoutTeacher(){
+  if(mode==="cloud")await firebase.authMod.signOut(firebase.auth);
+  else{teacherLoggedIn=false;sessionStorage.removeItem("lkpdTeacherLocal");updateAuthUI()}
+  toast("Anda telah keluar dari Dashboard Guru.")
+}
+
+async function refreshItems(){
+  try{
+    showLoading("Memuat daftar LKPD…");
+    if(mode==="cloud")allItems=await cloudAll();
+    else{
+      const uploaded=await idbAll();
+      const overrides=JSON.parse(localStorage.getItem("lkpdStarterOverrides")||"{}");
+      const starterMeta=JSON.parse(localStorage.getItem("lkpdStarterMeta")||"{}");
+      const starters=STARTERS.map(x=>({...x,...(starterMeta[x.id]||{}),published:overrides[x.id]??x.published}));
+      allItems=[...starters,...uploaded].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))
+    }
+    renderFilters();renderLibrary();if(teacherLoggedIn)renderAdmin();
+    $("seedArea").classList.toggle("hidden",!(mode==="cloud"&&teacherLoggedIn&&allItems.length===0))
+  }catch(err){console.error(err);toast("Gagal memuat data LKPD.")}finally{hideLoading()}
+}
+function renderFilters(){
+  const subjects=[...new Set(allItems.filter(x=>x.published||teacherLoggedIn).map(x=>x.subject).filter(Boolean))].sort();
+  const grades=[...new Set(allItems.filter(x=>x.published||teacherLoggedIn).map(x=>x.grade).filter(Boolean))].sort();
+  const sv=$("subjectFilter").value,gv=$("gradeFilter").value;
+  $("subjectFilter").innerHTML='<option value="">Semua mata pelajaran</option>'+subjects.map(x=>`<option>${escapeHtml(x)}</option>`).join("");
+  $("gradeFilter").innerHTML='<option value="">Semua kelas</option>'+grades.map(x=>`<option>${escapeHtml(x)}</option>`).join("");
+  $("subjectFilter").value=subjects.includes(sv)?sv:"";$("gradeFilter").value=grades.includes(gv)?gv:""
+}
+function renderLibrary(){
+  const q=$("searchInput").value.trim().toLowerCase(),subject=$("subjectFilter").value,grade=$("gradeFilter").value;
+  const items=allItems.filter(x=>x.published).filter(x=>{
+    const text=`${x.title} ${x.subject} ${x.grade} ${x.description}`.toLowerCase();
+    return(!q||text.includes(q))&&(!subject||x.subject===subject)&&(!grade||x.grade===grade)
+  });
+  $("publishedCount").textContent=allItems.filter(x=>x.published).length;
+  $("libraryCards").innerHTML=items.map(cardHTML).join("");
+  $("libraryEmpty").classList.toggle("hidden",items.length>0)
+}
+function cardHTML(x){
+  const theme=x.theme||themeFor(x.subject),icon=x.icon||iconFor(x.subject);
+  return`<article class="lkpd-card">
+    <div class="cover ${theme}"><div class="cover-icon">${icon}</div><small>${escapeHtml(x.subject||"LKPD INTERAKTIF")}</small></div>
+    <div class="card-body">
+      <div class="meta"><span class="tag">${escapeHtml(x.grade||"Semua kelas")}</span><span class="tag">Published</span></div>
+      <h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.description||"LKPD interaktif untuk kegiatan pembelajaran.")}</p>
+      <div class="card-buttons"><button class="btn secondary" onclick="openLKPD('${x.id}')">Buka & Kerjakan</button></div>
+    </div></article>`
+}
+function resetFilters(){$("searchInput").value="";$("subjectFilter").value="";$("gradeFilter").value="";renderLibrary()}
+
+async function openLKPD(id){
+  const item=allItems.find(x=>x.id===id);if(!item)return;
+  try{
+    showLoading("Membuka LKPD…");
+    if(mode==="cloud"){
+      const ref=firebase.storageMod.ref(firebase.storage,item.storagePath);
+      const blob=await firebase.storageMod.getBlob(ref);
+      const url=URL.createObjectURL(blob);window.open(url,"_blank","noopener");setTimeout(()=>URL.revokeObjectURL(url),60000)
+    }else if(item.starter)window.open(item.path,"_blank","noopener");
+    else{
+      const blob=new Blob([item.html],{type:"text/html"}),url=URL.createObjectURL(blob);
+      window.open(url,"_blank","noopener");setTimeout(()=>URL.revokeObjectURL(url),60000)
+    }
+  }catch(err){console.error(err);toast("LKPD tidak dapat dibuka. Mungkin statusnya Hidden atau koneksi bermasalah.")}finally{hideLoading()}
+}
+
+function setupDropZone(){
+  const dz=$("dropZone");
+  ["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("dragover")}));
+  ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("dragover")}));
+  dz.addEventListener("drop",e=>handleFileSelection(e.dataTransfer.files[0]))
+}
+function handleFileSelection(file){
+  if(!file)return;
+  if(!file.name.toLowerCase().endsWith(".html")){toast("Pilih file berformat .html.");return}
+  currentFile=file;$("selectedFileName").textContent=file.name;
+  if(!$("formTitle").value)$("formTitle").value=file.name.replace(/\.html$/i,"").replace(/[-_]+/g," ")
+}
+function validateUpload(){
+  if(!currentFile)return"Pilih file HTML terlebih dahulu.";
+  if(!$("formTitle").value.trim())return"Judul LKPD wajib diisi.";
+  if(!$("formSubject").value.trim())return"Mata pelajaran wajib diisi.";
+  if(!$("formGrade").value.trim())return"Kelas wajib diisi.";
+  if(mode==="cloud"&&currentFile.size>15*1024*1024)return"Ukuran file terlalu besar. Maksimum 15 MB.";
+  return""
+}
+async function uploadLKPD(){
+  const error=validateUpload();if(error){toast(error);return}
+  try{
+    showLoading("Mengunggah LKPD…");
+    const html=await currentFile.text();
+    const baseItem={
+      title:$("formTitle").value.trim(),subject:$("formSubject").value.trim(),grade:$("formGrade").value.trim(),
+      description:$("formDescription").value.trim(),published:$("formPublished").checked,
+      fileName:currentFile.name,theme:themeFor($("formSubject").value),icon:iconFor($("formSubject").value)
+    };
+    if(mode==="cloud"){
+      const storagePath=`lkpd/${Date.now()}-${safeFileName(currentFile.name)}`;
+      const ref=firebase.storageMod.ref(firebase.storage,storagePath);
+      await firebase.storageMod.uploadBytes(ref,new Blob([html],{type:"text/html"}),{
+        contentType:"text/html",customMetadata:{published:String(baseItem.published)}
+      });
+      await cloudPutMetadata({...baseItem,storagePath});
+    }else{
+      await idbPut({...baseItem,id:"local-"+crypto.randomUUID(),html,createdAt:Date.now()})
+    }
+    clearUploadForm();await refreshItems();toast("LKPD berhasil diunggah.")
+  }catch(err){console.error(err);toast("Upload gagal: "+(err.message||"kesalahan tidak diketahui"))}finally{hideLoading()}
+}
+function clearUploadForm(){
+  currentFile=null;$("fileInput").value="";$("selectedFileName").textContent="";
+  ["formTitle","formSubject","formGrade","formDescription"].forEach(id=>$(id).value="");$("formPublished").checked=true
+}
+
+function renderAdmin(){
+  if(!teacherLoggedIn)return;
+  $("adminRows").innerHTML=allItems.map(x=>`<tr>
+    <td><b>${escapeHtml(x.title)}</b><br><small>${escapeHtml(x.fileName||x.path||"")}</small></td>
+    <td>${escapeHtml(x.subject||"")}<br>${escapeHtml(x.grade||"")}</td>
+    <td><span class="status ${x.published?"pub":"hide"}">${x.published?"Published":"Hidden"}</span></td>
+    <td><label class="switch"><input type="checkbox" ${x.published?"checked":""} onchange="togglePublish('${x.id}',this.checked)"><span class="slider"></span></label></td>
+    <td><div class="card-buttons">
+      <button class="btn small secondary" onclick="openLKPD('${x.id}')">Buka</button>
+      <button class="btn small ghost" onclick="openEdit('${x.id}')">Edit</button>
+      <button class="btn small red" onclick="deleteLKPD('${x.id}')">Hapus</button>
+    </div></td></tr>`).join("");
+  $("adminEmpty").classList.toggle("hidden",allItems.length>0)
+}
+async function togglePublish(id,published){
+  const item=allItems.find(x=>x.id===id);if(!item)return;
+  try{
+    showLoading(published?"Mempublikasikan LKPD…":"Menyembunyikan LKPD…");
+    if(mode==="cloud"){
+      await cloudPutMetadata({published},id);
+      const ref=firebase.storageMod.ref(firebase.storage,item.storagePath);
+      await firebase.storageMod.updateMetadata(ref,{customMetadata:{published:String(published)}})
+    }else if(item.starter){
+      const o=JSON.parse(localStorage.getItem("lkpdStarterOverrides")||"{}");o[id]=published;localStorage.setItem("lkpdStarterOverrides",JSON.stringify(o))
+    }else await idbPut({...item,published,updatedAt:Date.now()});
+    await refreshItems();toast(published?"LKPD dipublikasikan.":"LKPD disembunyikan.")
+  }catch(err){console.error(err);toast("Status gagal diubah.")}finally{hideLoading()}
+}
+function openEdit(id){
+  const x=allItems.find(i=>i.id===id);if(!x)return;
+  $("editId").value=id;$("editTitle").value=x.title||"";$("editSubject").value=x.subject||"";
+  $("editGrade").value=x.grade||"";$("editDescription").value=x.description||"";$("editDialog").showModal()
+}
+async function saveMetadataEdit(){
+  const id=$("editId").value,item=allItems.find(x=>x.id===id);if(!item)return;
+  const patch={title:$("editTitle").value.trim(),subject:$("editSubject").value.trim(),grade:$("editGrade").value.trim(),description:$("editDescription").value.trim()};
+  try{
+    showLoading("Menyimpan perubahan…");
+    if(mode==="cloud")await cloudPutMetadata(patch,id);
+    else if(item.starter){
+      const meta=JSON.parse(localStorage.getItem("lkpdStarterMeta")||"{}");meta[id]={...meta[id],...patch};localStorage.setItem("lkpdStarterMeta",JSON.stringify(meta));
+      STARTERS.forEach((s,i)=>{if(s.id===id)STARTERS[i]={...s,...patch}})
+    }else await idbPut({...item,...patch,updatedAt:Date.now()});
+    $("editDialog").close();await refreshItems();toast("Metadata disimpan.")
+  }catch(err){console.error(err);toast("Perubahan gagal disimpan.")}finally{hideLoading()}
+}
+async function deleteLKPD(id){
+  const x=allItems.find(i=>i.id===id);if(!x)return;
+  if(!confirm(`Hapus "${x.title}"?`))return;
+  try{
+    showLoading("Menghapus LKPD…");
+    if(mode==="cloud"){
+      await firebase.storageMod.deleteObject(firebase.storageMod.ref(firebase.storage,x.storagePath));
+      await firebase.fireMod.deleteDoc(firebase.fireMod.doc(firebase.firestore,"lkpd",id))
+    }else if(x.starter){toast("LKPD starter tidak dihapus permanen. Gunakan Hide untuk menyembunyikan.");return}
+    else await idbDelete(id);
+    await refreshItems();toast("LKPD dihapus.")
+  }catch(err){console.error(err);toast("LKPD gagal dihapus.")}finally{hideLoading()}
+}
+
+async function seedStarterLKPDs(){
+  if(mode!=="cloud"||!teacherLoggedIn)return;
+  try{
+    showLoading("Mengunggah LKPD starter…");
+    for(const s of STARTERS){
+      const response=await fetch(s.path);if(!response.ok)throw new Error("File starter tidak ditemukan: "+s.path);
+      const html=await response.text(),storagePath=`lkpd/${Date.now()}-${safeFileName(s.path.split("/").pop())}`;
+      const ref=firebase.storageMod.ref(firebase.storage,storagePath);
+      await firebase.storageMod.uploadBytes(ref,new Blob([html],{type:"text/html"}),{contentType:"text/html",customMetadata:{published:"true"}});
+      await cloudPutMetadata({title:s.title,subject:s.subject,grade:s.grade,description:s.description,published:true,fileName:s.path.split("/").pop(),storagePath,theme:s.theme,icon:s.icon})
+    }
+    await refreshItems();toast("Dua LKPD starter telah ditambahkan.")
+  }catch(err){console.error(err);toast("Starter gagal ditambahkan. Jalankan website melalui hosting, bukan file://.")}finally{hideLoading()}
+}
+
+async function exportLocalBackup(){
+  if(mode!=="local"){toast("Backup ini khusus data mode lokal.");return}
+  const data=await idbAll(),payload={version:1,exportedAt:new Date().toISOString(),items:data};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="lkpd-hub-backup.json";a.click();URL.revokeObjectURL(url)
+}
+async function importLocalBackup(file){
+  if(mode!=="local"||!file)return;
+  try{
+    const data=JSON.parse(await file.text());if(!Array.isArray(data.items))throw new Error("Format backup tidak valid.");
+    for(const item of data.items)await idbPut(item);
+    await refreshItems();toast("Backup lokal berhasil dipulihkan.")
+  }catch(err){toast(err.message||"Restore gagal.")}
+}
+</script>
+<script>
+init();
+</script>
+</body>
+</html>
