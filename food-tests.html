@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive LKPD – Food Tests</title>
+<style>
+:root{--b:#087bb8;--t:#18a6a6;--o:#f4a261;--r:#e76f51;--g:#2f9e6d;--i:#17324d;--m:#5e6b75;--l:#bfd9e5;--w:#eef8fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;color:var(--i);line-height:1.5;background:linear-gradient(#f8fcfe,#edf7fa)}
+header{max-width:1100px;margin:24px auto;padding:32px;border-radius:22px;color:#fff;background:linear-gradient(135deg,var(--b),var(--t));box-shadow:0 12px 28px #17324d22}
+header h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:8px 0}.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:7px 10px;border:1px solid #ffffff55;border-radius:999px;background:#ffffff22;font-weight:bold}
+.top{position:sticky;top:0;z-index:10;display:flex;gap:10px;align-items:center;padding:10px 16px;background:#fffffff0;border-bottom:1px solid var(--l)}
+.progress{flex:1;height:10px;border-radius:999px;background:#dceef5;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--t),var(--b))}
+button{border:0;border-radius:9px;padding:9px 12px;background:var(--b);color:#fff;font-weight:bold;cursor:pointer}button.alt{background:var(--t)}button.orange{background:var(--o);color:#39250e}button.red{background:var(--r)}
+main{max-width:1100px;margin:auto;padding:0 18px 60px}.card{background:#fff;border:1px solid var(--l);border-radius:18px;padding:22px;margin:17px 0;box-shadow:0 10px 25px #17324d18}
+h2{color:var(--b);display:flex;gap:10px;align-items:center}.step{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--b);color:#fff}h3{color:var(--t)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.idgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+label{font-weight:bold;display:block;margin:7px 0 4px}input[type=text],input[type=date],select,textarea{width:100%;padding:9px;border:2px solid #c6dce7;border-radius:10px}textarea{min-height:80px} table input[type=text],table select,table textarea{min-width:130px} table textarea{min-height:58px;padding:8px}
+.info{padding:13px;border-left:6px solid var(--b);background:var(--w);border-radius:12px;margin:12px 0}.danger{border-color:var(--r);background:#fff0ec}.goodbox{border-color:var(--g);background:#eefaf4}
+.timer{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#17324d;color:#fff;padding:14px;border-radius:14px}.clock{font-size:2rem;font-weight:bold}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.time{padding:11px;border:1px solid var(--l);border-radius:11px;background:var(--w)}.time b{display:block;color:var(--b)}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid var(--l);padding:8px;vertical-align:top}th{background:var(--b);color:#fff}tr:nth-child(even) td{background:#f7fbfd}
+.q{padding:12px;border:1px solid var(--l);border-radius:12px;margin:10px 0;background:#fcfeff}.fb{display:none;padding:9px;border-radius:9px;margin-top:8px;font-weight:bold}.fb.show{display:block}.ok{background:#e7f8ef;color:#166b49}.bad{background:#fff0ec;color:#a53d27}.correct{border-color:var(--g)!important;background:#f0fff7!important}.wrong{border-color:var(--r)!important;background:#fff5f2!important}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tube{height:150px;border:4px solid #668795;border-top:0;border-radius:0 0 35px 35px;position:relative;overflow:hidden;max-width:150px;margin:auto;background:#fff}.liquid{position:absolute;left:0;right:0;bottom:0;height:62%;background:#b8791f;transition:.35s}.blueblack{background:#151a37}.blue{background:#2f76c8}.green{background:#7eae46}.orangeL{background:#e98b2a}.brick{background:#a83428}
+.key{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.chip{padding:12px;color:#fff;text-align:center;border-radius:11px;font-weight:bold}.cer{display:grid;grid-template-columns:130px 1fr;gap:9px}.tag{padding:11px;background:var(--w);border-radius:10px;color:var(--b);font-weight:bold}
+.score{background:linear-gradient(135deg,#17324d,var(--b));color:#fff;padding:18px;border-radius:15px}.number{font-size:2.8rem;font-weight:bold}.teacher{display:none;border:3px dashed var(--r)}.teacher.open{display:block}
+.toast{position:fixed;right:18px;bottom:18px;padding:11px 14px;background:#17324d;color:#fff;border-radius:10px;transform:translateY(120px);transition:.25s}.toast.show{transform:translateY(0)}
+@media(max-width:800px){.grid2,.grid3,.idgrid,.timeline,.sim,.key{grid-template-columns:1fr}.cer{grid-template-columns:1fr}.top{flex-wrap:wrap}.progress{order:3;flex-basis:100%}}
+@media print{.top,.timer,button,.fb,.teacher{display:none!important}.card,header{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="top"><b style="color:#087bb8">Interactive LKPD</b><div class="progress"><div id="bar" class="bar"></div></div><button onclick="save()">Save</button><button onclick="print()">Print</button><button onclick="teacher()">Teacher</button></div>
+<header><b>CHAPTER 2 • FOOD AND DIGESTION</b><h1>Testing Food for Starch and Reducing Sugars</h1><p>Expanded interactive laboratory worksheet for a complete 2 × 45-minute lesson.</p><div class="pills"><span class="pill">90 minutes</span><span class="pill">Grade 7</span><span class="pill">Practical investigation</span><span class="pill">English medium</span></div></header>
+<main>
+<section class="card">
+<div class="idgrid"><div><label>Student name</label><input data-save id="name"></div><div><label>Class</label><input data-save id="class"></div><div><label>Group</label><input data-save id="group"></div><div><label>Date</label><input data-save id="date" type="date"></div></div>
+<div class="timer"><div><small>Lesson timer</small><div id="clock" class="clock">90:00</div><div id="stage">Introduction and safety</div></div><div><button class="alt" onclick="start()">Start</button> <button class="orange" onclick="pause()">Pause</button> <button class="red" onclick="resetTimer()">Reset</button></div></div>
+</section>
+
+<section class="card"><h2><span class="step">0</span>Lesson Overview</h2>
+<div class="grid2"><div><h3>Learning objectives</h3><ul><li>Identify positive and negative results for iodine and Benedict’s tests.</li><li>Use apparatus safely and conduct a fair test.</li><li>Record observations separately from inferences.</li><li>Use evidence to identify starch and reducing sugars.</li><li>Evaluate the method and suggest an improvement.</li></ul></div>
+<div><h3>Success criteria</h3><label><input data-save type="checkbox" id="s1"> I can choose the correct reagent.</label><label><input data-save type="checkbox" id="s2"> I can interpret colour changes.</label><label><input data-save type="checkbox" id="s3"> I can identify variables.</label><label><input data-save type="checkbox" id="s4"> I can write a CER conclusion.</label></div></div>
+<div class="timeline"><div class="time"><b>0–15 min</b>Engage, safety, prediction</div><div class="time"><b>15–38 min</b>Iodine test</div><div class="time"><b>38–68 min</b>Benedict’s test</div><div class="time"><b>68–90 min</b>Analyse and assess</div></div>
+</section>
+
+<section class="card"><h2><span class="step">1</span>Prepare the Investigation</h2>
+<div class="info danger"><b>Safety:</b> Wear eye protection. Never taste samples or reagents. Iodine stains. Use a test-tube holder for hot tubes, point tubes away from people, and heat only in a teacher-supervised hot-water bath.</div>
+<h3>A. Safety check</h3><div class="grid2"><label><input data-save type="checkbox" id="safe1"> Eye protection is worn.</label><label><input data-save type="checkbox" id="safe2"> Hair and loose clothing are secured.</label><label><input data-save type="checkbox" id="safe3"> Hot apparatus has a safe place.</label><label><input data-save type="checkbox" id="safe4"> No sample or reagent will be tasted.</label></div>
+<h3>B. Prior knowledge</h3>
+<div class="grid2"><div class="q"><b>1. Reagent used to test starch</b><select data-save id="prior1"><option></option><option>Iodine solution</option><option>Benedict’s solution</option><option>Water</option></select></div>
+<div class="q"><b>2. Test that requires heating</b><select data-save id="prior2"><option></option><option>Iodine test</option><option>Benedict’s test</option><option>Neither</option></select></div></div>
+<button class="alt" onclick="checkPrior()">Check</button><div id="priorFb" class="fb"></div>
+<h3>C. Variables</h3><div class="grid3"><div><label>Independent variable</label><textarea data-save id="iv" placeholder="What is changed?"></textarea></div><div><label>Dependent variable</label><textarea data-save id="dv" placeholder="What is observed?"></textarea></div><div><label>Controlled variables</label><textarea data-save id="cv" placeholder="What is kept the same?"></textarea></div></div>
+<h3>D. Prediction table</h3><table><thead><tr><th>Sample</th><th>Starch prediction</th><th>Reducing-sugar prediction</th><th>Reason</th></tr></thead><tbody id="predictions"></tbody></table>
+</section>
+
+<section class="card"><h2><span class="step">2</span>Activity 2.1 — Testing for Starch</h2>
+<div class="grid2"><div><h3>Materials</h3><p>Iodine solution, dropper, white tile, labelled test tubes, starch solution, milk, biscuit crumbs, white bread, and mashed banana.</p><div class="info goodbox"><b>Positive:</b> yellow-brown iodine becomes blue-black.<br><b>Negative:</b> iodine remains yellow-brown.</div></div>
+<div><h3>Procedure</h3><ol><li>Observe the original iodine colour.</li><li>Place equal small amounts of labelled samples on a clean white tile.</li><li>Add one drop of iodine to each sample.</li><li>Observe immediately and record the colour.</li><li>Infer whether starch is present.</li><li>Dispose of samples and clean the tile as instructed.</li></ol></div></div>
+<h3>Virtual iodine-test simulator</h3><div class="sim"><div><label>Sample</label><select id="iodineSample"><option value="starch">Starch solution</option><option value="milk">Milk</option><option value="biscuit">Biscuit</option><option value="bread">White bread</option><option value="banana">Banana</option></select><label>Prediction</label><select id="iodinePred"><option></option><option value="positive">Positive</option><option value="negative">Negative</option></select><button class="alt" onclick="iodine()">Add iodine</button></div><div><div class="tube"><div id="iodineLiquid" class="liquid"></div></div><div id="iodineLabel" style="text-align:center;font-weight:bold">Iodine not added</div><div id="iodineFb" class="fb"></div></div></div>
+<h3>Observation Table — Iodine Test</h3>
+<div class="info"><b>Student instruction:</b> Type the actual colour you observe. Do not copy the expected result before carrying out the test. Then select your inference and write brief evidence.</div>
+<datalist id="iodineColours"><option value="Yellow-brown"><option value="Dark brown"><option value="Blue-black"><option value="Purple-black"><option value="No visible change"></datalist>
+<table><thead><tr><th>Food/sample — editable</th><th>Actual observed colour — type here</th><th>Starch present?</th><th>Evidence / laboratory note — type here</th></tr></thead><tbody id="starchRows"></tbody></table>
+<button class="alt" onclick="checkStarch()">Check Inference Only</button><div id="starchFb" class="fb"></div>
+<div class="q"><b>3. Why is a white tile useful?</b><textarea data-save id="q3"></textarea></div>
+<div class="q"><b>4. Which foods contain starch? Use your observations.</b><textarea data-save id="q4"></textarea></div>
+</section>
+
+<section class="card"><h2><span class="step">3</span>Activity 2.2 — Testing for Reducing Sugars</h2>
+<div class="grid2"><div><h3>Materials</h3><p>Test tubes, measuring cylinder, Benedict’s solution, glucose solution, sucrose solution, colourless soft drink, honey solution, beaker, hot-water bath, and test-tube holder.</p><div class="info danger"><b>Never heat a sealed tube.</b> Use a holder and keep the tube pointed away from people.</div></div>
+<div><h3>Procedure</h3><ol><li>Add equal sample volumes to labelled tubes.</li><li>Add an equal volume of Benedict’s solution.</li><li>Mix gently.</li><li>Heat in a hot-water bath for about five minutes.</li><li>Remove with a holder and observe the final colour.</li><li>Use the colour key to infer reducing-sugar amount.</li></ol></div></div>
+<h3>Benedict’s colour key</h3><div class="key"><div class="chip blue">Blue<br><small>none detected</small></div><div class="chip green">Green/yellow<br><small>low amount</small></div><div class="chip orangeL">Orange<br><small>moderate</small></div><div class="chip brick">Brick-red<br><small>large amount</small></div></div>
+<h3>Virtual Benedict’s-test simulator</h3><div class="sim"><div><label>Sample</label><select id="benSample"><option value="glucose">Glucose solution</option><option value="sucrose">Sucrose solution</option><option value="softdrink">Colourless soft drink</option><option value="honey">Honey solution</option></select><label>Prediction</label><select id="benPred"><option></option><option value="blue">Blue</option><option value="green">Green/yellow</option><option value="orange">Orange</option><option value="red">Brick-red</option></select><button class="alt" onclick="benedict()">Heat in water bath</button></div><div><div class="tube"><div id="benLiquid" class="liquid blue"></div></div><div id="benLabel" style="text-align:center;font-weight:bold">Before heating: blue</div><div id="benFb" class="fb"></div></div></div>
+<h3>Observation Table — Benedict’s Test</h3>
+<div class="info"><b>Student instruction:</b> Type the final colour or precipitate observed after heating. Use the colour key only after recording the observation.</div>
+<datalist id="benedictColours"><option value="Blue"><option value="Green"><option value="Yellow"><option value="Green/yellow precipitate"><option value="Orange precipitate"><option value="Brick-red precipitate"><option value="No visible change"></datalist>
+<table><thead><tr><th>Food/sample — editable</th><th>Actual final colour / precipitate — type here</th><th>Reducing-sugar level</th><th>Evidence / laboratory note — type here</th></tr></thead><tbody id="sugarRows"></tbody></table>
+<button class="alt" onclick="checkSugar()">Check Inference Only</button><div id="sugarFb" class="fb"></div>
+<div class="q"><b>5. Why is heating required?</b><textarea data-save id="q5"></textarea></div>
+<div class="q"><b>6. If Benedict’s solution stays blue, does that prove there is no sugar of any kind? Explain.</b><textarea data-save id="q6"></textarea></div>
+</section>
+
+<section class="card"><h2><span class="step">4</span>Analyse the Evidence</h2>
+<div class="grid2"><div class="q"><b>Observation:</b> Describe only what you saw.<textarea data-save id="obs"></textarea></div><div class="q"><b>Inference:</b> State what the observation means.<textarea data-save id="inf"></textarea></div></div>
+<h3>Compare the tests</h3><table><thead><tr><th>Feature</th><th>Iodine test</th><th>Benedict’s test</th></tr></thead><tbody>
+<tr><td>Substance detected</td><td><input data-save id="c1a"></td><td><input data-save id="c1b"></td></tr><tr><td>Reagent</td><td><input data-save id="c2a"></td><td><input data-save id="c2b"></td></tr><tr><td>Heating?</td><td><input data-save id="c3a"></td><td><input data-save id="c3b"></td></tr><tr><td>Positive result</td><td><input data-save id="c4a"></td><td><input data-save id="c4b"></td></tr></tbody></table>
+<h3>Claim–Evidence–Reasoning</h3><div class="cer"><div class="tag">Claim</div><textarea data-save id="claim"></textarea><div class="tag">Evidence</div><textarea data-save id="evidence"></textarea><div class="tag">Reasoning</div><textarea data-save id="reasoning"></textarea></div>
+<div class="q"><b>7. Identify one possible source of error and its effect.</b><textarea data-save id="q7"></textarea></div><div class="q"><b>8. Suggest one improvement for reliability.</b><textarea data-save id="q8"></textarea></div>
+</section>
+
+<section class="card"><h2><span class="step">5</span>Exit Ticket and Reflection</h2><div id="mcqs"></div><button class="alt" onclick="checkMCQ()">Check exit ticket</button><div id="mcqFb" class="fb"></div>
+<div class="q"><b>9. A biscuit turns blue-black with iodine and orange after Benedict’s test. What does this show?</b><textarea data-save id="q9"></textarea></div><div class="q"><b>10. Why should equal sample and reagent volumes be used?</b><textarea data-save id="q10"></textarea></div>
+<div class="grid2"><div class="q"><b>The most important skill I practised was …</b><textarea data-save id="r1"></textarea></div><div class="q"><b>One question I still have is …</b><textarea data-save id="r2"></textarea></div></div>
+<div class="score"><div>Automatically graded items</div><div class="number"><span id="score">0</span>/18</div><div id="scoreMsg">Complete and check the interactive tasks.</div><button class="orange" onclick="total()">Calculate score</button></div>
+</section>
+
+<section id="teacherPanel" class="card teacher"><h2 style="color:var(--r)"><span class="step" style="background:var(--r)">T</span>Teacher Guide</h2>
+<div class="info"><b>Access code:</b> 2102. This is a convenience feature, not strong security.</div>
+<h3>Suggested timing</h3><table><thead><tr><th>Time</th><th>Teacher focus</th><th>Evidence</th></tr></thead><tbody><tr><td>0–8</td><td>Essential question and prior knowledge</td><td>Initial responses</td></tr><tr><td>8–15</td><td>Safety, variables, predictions</td><td>Checklist and plan</td></tr><tr><td>15–38</td><td>Supervise iodine testing</td><td>Starch table</td></tr><tr><td>38–43</td><td>Clean-up and transition</td><td>Safe workspace</td></tr><tr><td>43–68</td><td>Supervise Benedict’s test</td><td>Sugar table</td></tr><tr><td>68–80</td><td>Comparison, CER, evaluation</td><td>Conclusion</td></tr><tr><td>80–88</td><td>Independent exit ticket</td><td>Individual evidence</td></tr><tr><td>88–90</td><td>Reflection and closing</td><td>Reflection</td></tr></tbody></table>
+<h3>Key principles</h3><ul><li>Iodine: yellow-brown → blue-black means starch is present.</li><li>Benedict’s: blue means no reducing sugar detected; green/yellow low; orange moderate; brick-red high.</li><li>A negative Benedict’s result does not prove all sugars are absent. Sucrose is non-reducing unless hydrolysed first.</li><li>Typical results may vary with food formulation, concentration, banana ripeness, and heating conditions.</li></ul>
+<h3>30-point rubric</h3><table><thead><tr><th>Criterion</th><th>Points</th></tr></thead><tbody><tr><td>Safety and apparatus use</td><td>5</td></tr><tr><td>Fair-test procedure</td><td>5</td></tr><tr><td>Observation tables</td><td>6</td></tr><tr><td>Interpretation</td><td>6</td></tr><tr><td>CER conclusion</td><td>5</td></tr><tr><td>Evaluation and reflection</td><td>3</td></tr></tbody></table>
+</section>
+
+<section class="card"><button class="alt" onclick="save()">Save progress</button> <button onclick="exportTxt()">Export responses</button> <button onclick="print()">Print / PDF</button> <button class="red" onclick="clearAll()">Reset</button><p><small>Answers are stored locally in this browser.</small></p></section>
+</main><div id="toast" class="toast">Saved</div>
+
+<script>
+const foods=["Starch solution","Milk","Biscuit","White bread","Banana","Glucose solution","Sucrose solution","Colourless soft drink","Honey"];
+const starch=[["Starch solution","present"],["Milk","absent"],["Biscuit","present"],["White bread","present"],["Banana","present"]];
+const sugars=[["Glucose solution","high"],["Sucrose solution","none"],["Colourless soft drink","variable"],["Honey solution","high"]];
+const iodineAns={starch:"positive",milk:"negative",biscuit:"positive",bread:"positive",banana:"positive"};
+const benAns={glucose:"red",sucrose:"blue",softdrink:"orange",honey:"red"};
+const state={prior:0,starch:0,sugar:0,iodine:0,ben:0,mcq:0};
+const questions=[
+["A blue-black iodine result indicates …",["protein","starch","fat","reducing sugar"],1],
+["Benedict’s solution must be …",["frozen","heated in a hot-water bath","mixed with iodine","kept in darkness"],1],
+["Which statement is an observation?",["The food contains starch.","The solution became brick-red.","Sugar caused the reaction.","The sample has high energy."],1],
+["Which action improves fairness?",["Use different volumes.","Reuse a dirty dropper.","Use equal volumes.","Heat only one sample."],2],
+["Benedict’s solution stays blue. The best conclusion is …",["No food is present.","No reducing sugar was detected.","Starch is present.","Protein is present."],1]
+];
+function opts(a,p="Choose…"){return `<option value="">${p}</option>`+a.map(x=>`<option value="${x}">${x}</option>`).join("")}
+function build(){
+document.getElementById("predictions").innerHTML=foods.map((f,i)=>`<tr><td>${f}</td><td><select data-save id="ps${i}">${opts(["Positive","Negative","Not tested"])}</select></td><td><select data-save id="pg${i}">${opts(["Blue/negative","Green/yellow","Orange","Brick-red","Not tested"])}</select></td><td><input data-save id="pr${i}"></td></tr>`).join("");
+document.getElementById("starchRows").innerHTML=starch.map((x,i)=>`<tr>
+<td><input data-save id="ss${i}" type="text" value="${x[0]}" aria-label="Starch-test sample ${i+1}"></td>
+<td><input data-save id="sc${i}" type="text" list="iodineColours" placeholder="Type the observed colour" aria-label="Observed iodine colour for ${x[0]}"></td>
+<td><select data-save id="si${i}">${opts(["present","absent","uncertain"])}</select></td>
+<td><textarea data-save id="sn${i}" placeholder="Example: iodine changed from yellow-brown to blue-black"></textarea></td>
+</tr>`).join("")+`
+<tr>
+<td><input data-save id="ssExtra" type="text" placeholder="Other sample"></td>
+<td><input data-save id="scExtra" type="text" list="iodineColours" placeholder="Type the observed colour"></td>
+<td><select data-save id="siExtra">${opts(["present","absent","uncertain"])}</select></td>
+<td><textarea data-save id="snExtra" placeholder="Write your evidence or note"></textarea></td>
+</tr>`;
+document.getElementById("sugarRows").innerHTML=sugars.map((x,i)=>`<tr>
+<td><input data-save id="gs${i}" type="text" value="${x[0]}" aria-label="Benedict-test sample ${i+1}"></td>
+<td><input data-save id="gc${i}" type="text" list="benedictColours" placeholder="Type the final colour or precipitate" aria-label="Observed Benedict result for ${x[0]}"></td>
+<td><select data-save id="gi${i}">${opts(["none","low","moderate","high","variable","uncertain"])}</select></td>
+<td><textarea data-save id="gn${i}" placeholder="Example: blue solution formed an orange precipitate"></textarea></td>
+</tr>`).join("")+`
+<tr>
+<td><input data-save id="gsExtra" type="text" placeholder="Other sample"></td>
+<td><input data-save id="gcExtra" type="text" list="benedictColours" placeholder="Type the final colour or precipitate"></td>
+<td><select data-save id="giExtra">${opts(["none","low","moderate","high","variable","uncertain"])}</select></td>
+<td><textarea data-save id="gnExtra" placeholder="Write your evidence or note"></textarea></td>
+</tr>`;
+document.getElementById("mcqs").innerHTML=questions.map((q,i)=>`<div class="q" id="mq${i}"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label><input data-save type="radio" name="m${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join("")}</div>`).join("");
+restore();progress();timerText()
+}
+function fb(id,text,ok){let e=document.getElementById(id);e.textContent=text;e.className="fb show "+(ok?"ok":"bad")}
+function mark(e,ok){e.classList.remove("correct","wrong");e.classList.add(ok?"correct":"wrong")}
+function checkPrior(){let a=prior1.value==="Iodine solution",b=prior2.value==="Benedict’s test";mark(prior1,a);mark(prior2,b);state.prior=(a?1:0)+(b?1:0);fb("priorFb",state.prior+"/2 correct",state.prior===2);total();save(false)}
+function iodine(){let s=iodineSample.value,r=iodineAns[s],p=iodinePred.value;iodineLiquid.className="liquid "+(r==="positive"?"blueblack":"");iodineLabel.textContent=r==="positive"?"Blue-black: starch detected":"Yellow-brown: starch not detected";state.iodine=p===r?1:0;fb("iodineFb",p===r?"Prediction supported":"Compare prediction and result",p===r);total();save(false)}
+function benedict(){let s=benSample.value,r=benAns[s],p=benPred.value;benLiquid.className="liquid "+({blue:"blue",green:"green",orange:"orangeL",red:"brick"}[r]);benLabel.textContent={blue:"Blue: none detected",green:"Green/yellow: low",orange:"Orange: moderate",red:"Brick-red: high"}[r];state.ben=p===r?1:0;fb("benFb",p===r?"Prediction supported":"Compare prediction and result",p===r);total();save(false)}
+function checkStarch(){let n=0;starch.forEach((x,i)=>{let e=document.getElementById("si"+i),ok=e.value===x[1];mark(e,ok);if(ok)n++});state.starch=n;fb("starchFb",n+"/5 inferences correct. Your typed observations are preserved and must match the actual practical results.",n>=4);total();save(false)}
+function checkSugar(){let n=0;sugars.forEach((x,i)=>{let e=document.getElementById("gi"+i),ok=e.value===x[1];mark(e,ok);if(ok)n++});state.sugar=n;fb("sugarFb",n+"/4 inferences correct. Your typed observations are preserved; soft-drink results depend on formulation.",n>=3);total();save(false)}
+function checkMCQ(){let n=0;questions.forEach((q,i)=>{let c=document.querySelector(`input[name=m${i}]:checked`),ok=c&&+c.value===q[2];mq=document.getElementById("mq"+i);mq.classList.toggle("correct",!!ok);mq.classList.toggle("wrong",!ok);if(ok)n++});state.mcq=n;fb("mcqFb",n+"/5 correct",n>=4);total();save(false)}
+function total(){let n=Object.values(state).reduce((a,b)=>a+b,0);score.textContent=n;let p=Math.round(n/18*100);scoreMsg.textContent=n===0?"Complete and check the tasks.":p>=85?p+"% — Excellent understanding.":p>=70?p+"% — Good progress; review red items.":p+"% — Revisit the test principles.";localStorage.foodtests_state=JSON.stringify(state);return n}
+function save(show=true){document.querySelectorAll("[data-save]").forEach(e=>{let k="ft_"+(e.id||e.name+"_"+e.value);localStorage[k]=(e.type==="radio"||e.type==="checkbox")?(e.checked?"1":"0"):e.value});localStorage.foodtests_state=JSON.stringify(state);progress();if(show)toast("Progress saved")}
+function restore(){document.querySelectorAll("[data-save]").forEach(e=>{let k="ft_"+(e.id||e.name+"_"+e.value),v=localStorage[k];if(v==null)return;if(e.type==="radio"||e.type==="checkbox")e.checked=v==="1";else e.value=v});if(localStorage.foodtests_state)try{Object.assign(state,JSON.parse(localStorage.foodtests_state));total()}catch(e){}}
+function progress(){let f=[...document.querySelectorAll("[data-save]")],g=new Set,d=new Set;f.forEach(e=>{let k=e.name||e.id;g.add(k);let ok=e.type==="radio"?document.querySelector(`[name="${e.name}"]:checked`):e.type==="checkbox"?e.checked:e.value.trim();if(ok)d.add(k)});bar.style.width=Math.round(d.size/g.size*100)+"%"}
+document.addEventListener("input",()=>{progress();save(false)});document.addEventListener("change",()=>{progress();save(false)});
+let remain=5400,timer=null;function timerText(){let m=Math.floor(remain/60),s=remain%60;clock.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");let e=5400-remain,t="Introduction and safety";if(e>=900)t="Iodine test";if(e>=2280)t="Transition and clean-up";if(e>=2580)t="Benedict’s test";if(e>=4080)t="Analysis and conclusion";if(e>=4800)t="Exit ticket and reflection";stage.textContent=t}function start(){if(timer)return;timer=setInterval(()=>{if(remain>0){remain--;timerText()}else pause()},1000)}function pause(){clearInterval(timer);timer=null}function resetTimer(){pause();remain=5400;timerText()}
+function teacher(){let c=prompt("Teacher access code:");if(c==="2102"){teacherPanel.classList.add("open");teacherPanel.scrollIntoView()}else if(c!==null)alert("Incorrect code")}
+function exportTxt(){let a=["FOOD TESTS LKPD","Student: "+name.value,"Class: "+document.getElementById("class").value,"Group: "+group.value,"Date: "+date.value,""];document.querySelectorAll("textarea,input[type=text],select").forEach(e=>{if(e.id)a.push(e.id+": "+e.value)});a.push("Automatic score: "+total()+"/18");let b=new Blob([a.join("\n")],{type:"text/plain"}),u=URL.createObjectURL(b),x=document.createElement("a");x.href=u;x.download="Food_Tests_"+(name.value||"Student")+".txt";x.click();URL.revokeObjectURL(u)}
+function clearAll(){if(confirm("Reset all answers?")){Object.keys(localStorage).filter(k=>k.startsWith("ft_")||k==="foodtests_state").forEach(k=>localStorage.removeItem(k));location.reload()}}
+function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1700)}
+build()
+</script>
+</body></html>
