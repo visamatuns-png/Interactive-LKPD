@@ -21,7 +21,7 @@ window.LKPD_TEACHER_EMAILS = [
 ];
 
 /* Used only when Firebase is not configured. Change this PIN before sharing. */
-window.LKPD_LOCAL_TEACHER_PIN = "2102";
+window.LKPD_LOCAL_TEACHER_PIN = "5578";
 
 window.LKPD_SITE = {
   name: "LKPD Learning Hub",
